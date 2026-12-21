@@ -132,19 +132,19 @@ export const TasksView: React.FC<TasksViewProps> = ({
     <div className="space-y-6">
       <TechGuideCallout
         show={techGuideEnabled}
-        title="タスク進捗・工数計測の実運用構成"
+        title="タスク進捗・工数計測"
         items={[
           {
             service: 'supabase',
-            note: '開始/停止の打刻時刻を work_logs テーブルに保存。スマホからもリアルタイム同期でチーム全員の稼働状況を把握。',
+            note: '打刻時刻と作業ログをリアルタイム同期保存。',
           },
           {
             service: 'workspace',
-            note: '終業時刻に未記録メンバーへ Google Chat / メールでリマインド通知を送信。',
+            note: '終業時の未記録リマインドを自動送信。',
           },
           {
             service: 'gemini',
-            note: '1週間分の作業ログから「週次日報サマリー」を自動生成し、朝礼・報告の手間を短縮。',
+            note: '作業ログから週次日報を自動要約。',
           },
         ]}
       />
@@ -152,9 +152,9 @@ export const TasksView: React.FC<TasksViewProps> = ({
       {/* One-Click Timer Bar */}
       <div className="rounded-2xl border border-teal-200 bg-gradient-to-r from-slate-900 via-blue-900 to-teal-800 p-5 text-white shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-semibold text-teal-100">
+          <div className="flex items-center gap-2 text-sm font-semibold text-teal-100">
             <Clock className="h-4 w-4" />
-            <span>ワンクリック計測バー（停止すると下の作業ログへ自動追記）</span>
+            <span>作業タイマー</span>
           </div>
           <TechBadge
             service="supabase"
@@ -284,7 +284,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
                     <Icon className="h-4 w-4 text-slate-600" />
                     <span>{status}</span>
                   </div>
-                  <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-slate-600 border border-slate-200">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-slate-600 border border-slate-200">
                     {colTasks.length}
                   </span>
                 </div>
@@ -295,11 +295,11 @@ export const TasksView: React.FC<TasksViewProps> = ({
                     className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs space-y-2"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                      <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
                         {task.category}
                       </span>
                       <span
-                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-full px-2 py-0.5 text-xs font-bold ${
                           task.priority === '高'
                             ? 'bg-rose-100 text-rose-700'
                             : task.priority === '中'
@@ -307,15 +307,15 @@ export const TasksView: React.FC<TasksViewProps> = ({
                               : 'bg-slate-100 text-slate-600'
                         }`}
                       >
-                        優先度: {task.priority}
+                        {task.priority}
                       </span>
                     </div>
                     <div className="text-sm font-semibold text-slate-900 leading-snug">
                       {task.title}
                     </div>
-                    <div className="flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="flex items-center justify-between text-xs text-slate-500">
                       <span>{task.assignee}</span>
-                      <span>期限: {task.dueDate}</span>
+                      <span>{task.dueDate}</span>
                     </div>
                     <div className="flex items-center gap-1 pt-1 border-t border-slate-100">
                       {(['未着手', '進行中', '完了'] as TaskStatus[]).map((st) => (
@@ -323,7 +323,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
                           key={st}
                           type="button"
                           onClick={() => onUpdateTaskStatus(task.id, st)}
-                          className={`flex-1 rounded-md py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                          className={`flex-1 rounded-md py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                             task.status === st
                               ? 'bg-slate-900 text-white'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'

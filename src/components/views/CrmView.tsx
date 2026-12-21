@@ -179,19 +179,19 @@ export const CrmView: React.FC<CrmViewProps> = ({
     <div className="space-y-6">
       <TechGuideCallout
         show={techGuideEnabled}
-        title="問い合わせ・ミニCRMのAI自動化構成"
+        title="問い合わせ・ミニCRM"
         items={[
           {
             service: 'gemini',
-            note: '電話メモやフォーム本文を Gemini API へ渡し、要点要約・カテゴリ分類・優先度判定・丁寧な返信下書きを一括生成。',
+            note: 'メモの要約・分類・優先度判定・返信文生成。',
           },
           {
             service: 'supabase',
-            note: '顧客マスタと対応履歴を紐づけて保管。誰がいつ対応したかを属人化させずに共有。',
+            note: '顧客マスタと対応履歴を一元管理。',
           },
           {
             service: 'workspace',
-            note: '生成した返信下書きを Gmail の下書きフォルダへ自動保存すれば、あとは確認して送信するだけ。',
+            note: '返信下書きを Gmail へ自動保存。',
           },
         ]}
       />
@@ -215,8 +215,8 @@ export const CrmView: React.FC<CrmViewProps> = ({
 
         <div className="grid gap-4 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-2.5">
-            <label className="block text-xs font-medium text-slate-600">
-              ざっくりとした対応メモ（話し言葉のままでOK）
+            <label className="block text-xs font-semibold text-slate-600">
+              対応メモ
             </label>
             <textarea
               rows={4}
@@ -239,7 +239,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
               ) : (
                 <>
                   <Sparkles className="h-4 w-4" />
-                  <span>AIで整理する（要約・分類・優先度）</span>
+                  <span>AIで整理する</span>
                 </>
               )}
             </button>
@@ -496,7 +496,7 @@ export const CrmView: React.FC<CrmViewProps> = ({
                   </pre>
                 ) : (
                   <div className="rounded-xl border border-dashed border-slate-200 p-5 text-center text-xs text-slate-400">
-                    上のボタンを押すと、この顧客向けの返信メールテンプレートが自動生成されます
+                    ボタンを押すと返信テンプレートを生成します
                   </div>
                 )}
               </div>

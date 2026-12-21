@@ -39,35 +39,14 @@ interface LayoutProps {
   children: React.ReactNode;
 }
 
-const PAGE_TITLES: Record<PageId, { title: string; subtitle: string }> = {
-  dashboard: {
-    title: '全社ダッシュボード',
-    subtitle: '本日の業務サマリーと要対応項目のひと目チェック',
-  },
-  expenses: {
-    title: '経費精算・領収書管理',
-    subtitle: 'AI読取モックによる申請自動化と承認・月次集計',
-  },
-  invoices: {
-    title: '見積・請求・入金管理',
-    subtitle: 'リアルタイム税計算・帳票プレビュー・入金ステータス管理',
-  },
-  tasks: {
-    title: '社内タスク・簡易日報＆工数',
-    subtitle: 'ワンクリック計測タイマーと進捗ボード・業務偏りの可視化',
-  },
-  crm: {
-    title: '問い合わせ・顧客対応履歴',
-    subtitle: 'AI要約・分類・返信下書き生成による対応スピードアップ',
-  },
-  inventory: {
-    title: '備品・消耗品の在庫＆発注依頼',
-    subtitle: 'しきい値アラート・ワンクリック発注・承認履歴管理',
-  },
-  architecture: {
-    title: 'システム構成図（実運用ガイド）',
-    subtitle: 'デモ環境から本番運用へ移行するための構成・コスト・セキュリティ整理',
-  },
+const PAGE_TITLES: Record<PageId, string> = {
+  dashboard: '全社ダッシュボード',
+  expenses: '経費精算・領収書',
+  invoices: '見積・請求・入金',
+  tasks: 'タスク・日報＆工数',
+  crm: '問い合わせ・顧客履歴',
+  inventory: '備品在庫・発注依頼',
+  architecture: 'システム構成図',
 };
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -133,7 +112,7 @@ export const Layout: React.FC<LayoutProps> = ({
     setMobileMenuOpen(false);
   };
 
-  const pageMeta = PAGE_TITLES[currentPage];
+  const pageTitle = PAGE_TITLES[currentPage];
 
   const SidebarContent = (
     <div className="flex h-full flex-col bg-white border-r border-slate-200">
@@ -150,18 +129,12 @@ export const Layout: React.FC<LayoutProps> = ({
           <div className="truncate text-sm font-bold tracking-tight text-slate-900">
             株式会社よろず支援ラボ
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-teal-500" />
-            <span>社内業務ポータル</span>
-          </div>
+          <div className="text-xs text-slate-500">社内ポータル</div>
         </div>
       </div>
 
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-        <div className="px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-          業務メニュー
-        </div>
         {mainNavItems.map((item) => {
           const Icon = item.icon;
           const active = currentPage === item.id;
@@ -170,7 +143,7 @@ export const Layout: React.FC<LayoutProps> = ({
               key={item.id}
               type="button"
               onClick={() => handleNavClick(item.id)}
-              className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all cursor-pointer ${
+              className={`group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
                 active
                   ? 'bg-gradient-to-r from-blue-600 to-teal-600 text-white shadow-sm'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -184,7 +157,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <span className="truncate flex-1 text-left">{item.label}</span>
               {item.badge !== undefined && (
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                  className={`rounded-full px-2 py-0.5 text-xs font-bold leading-none ${
                     active ? 'bg-white/25 text-white' : item.badgeColor
                   }`}
                 >
@@ -201,32 +174,26 @@ export const Layout: React.FC<LayoutProps> = ({
         <button
           type="button"
           onClick={() => handleNavClick('architecture')}
-          className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all cursor-pointer border ${
+          className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-all cursor-pointer border ${
             currentPage === 'architecture'
               ? 'border-teal-600 bg-teal-50 text-teal-800'
               : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-teal-50/60 hover:border-teal-200'
           }`}
         >
           <Network className="h-4 w-4 shrink-0 text-teal-600" />
-          <div className="min-w-0 flex-1">
-            <div className="truncate">システム構成図</div>
-            <div className="text-[10px] font-normal text-slate-500">
-              実運用ガイド・コスト目安
-            </div>
-          </div>
-          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+          <span className="truncate flex-1">システム構成図</span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
         </button>
 
-        <div className="flex items-center justify-between px-2 pt-1 text-[10px] text-slate-400">
-          <span>DXセミナー用デモ v1.0</span>
+        <div className="flex items-center justify-end px-1">
           <button
             type="button"
             onClick={onResetData}
-            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition-colors cursor-pointer"
             title="サンプルデータを初期状態に戻す"
           >
-            <RotateCcw className="h-3 w-3" />
-            <span>初期化</span>
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>データ初期化</span>
           </button>
         </div>
       </div>
@@ -275,14 +242,9 @@ export const Layout: React.FC<LayoutProps> = ({
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="min-w-0">
-              <h1 className="truncate text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
-                {pageMeta.title}
-              </h1>
-              <p className="hidden truncate text-xs text-slate-500 sm:block">
-                {pageMeta.subtitle}
-              </p>
-            </div>
+            <h1 className="truncate text-xl font-bold tracking-tight text-slate-900">
+              {pageTitle}
+            </h1>
           </div>
 
           {/* Right controls: Tech Guide Toggle */}
@@ -299,12 +261,11 @@ export const Layout: React.FC<LayoutProps> = ({
               }`}
             >
               <Layers
-                className={`h-3.5 w-3.5 ${
+                className={`h-4 w-4 ${
                   techGuideEnabled ? 'text-teal-600' : 'text-slate-400'
                 }`}
               />
-              <span className="hidden sm:inline">技術構成ガイド（裏側の仕組みを表示）</span>
-              <span className="sm:hidden">裏側の仕組み</span>
+              <span>技術構成ガイド</span>
               <span
                 className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
                   techGuideEnabled ? 'bg-teal-600' : 'bg-slate-300'

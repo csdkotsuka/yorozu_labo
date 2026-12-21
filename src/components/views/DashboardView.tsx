@@ -163,30 +163,25 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       />
 
       {/* Welcome Banner */}
-      <div className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-blue-900 to-teal-800 p-5 sm:p-6 text-white shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-gradient-to-r from-slate-900 via-blue-900 to-teal-800 px-6 py-4 text-white shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-teal-100">
-              <Calendar className="h-3 w-3" />
-              <span>2026年12月21日（月）｜DXセミナー実演モード</span>
-            </div>
-            <h2 className="text-lg sm:text-xl font-bold tracking-tight">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2 className="text-xl font-bold tracking-tight">
               おはようございます、田中 健太さん
             </h2>
-            <p className="text-xs sm:text-sm text-blue-100/90 max-w-2xl">
-              株式会社よろず支援ラボの本日の業務状況です。各カードをクリックすると該当の管理画面へ直接移動できます。
-            </p>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-teal-100">
+              <Calendar className="h-3.5 w-3.5" />
+              <span>2026年12月21日（月）</span>
+            </span>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigate('architecture')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-white/25 transition-colors cursor-pointer border border-white/20"
-            >
-              <span>システム構成図を見る</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('architecture')}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25 transition-colors cursor-pointer border border-white/20"
+          >
+            <span>システム構成図</span>
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
 
@@ -208,17 +203,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <ArrowRight className="h-4 w-4 text-slate-300 transition-transform group-hover:translate-x-0.5 group-hover:text-teal-600" />
               </div>
               <div className="mt-4">
-                <div className="text-xs font-medium text-slate-500">
+                <div className="text-sm font-medium text-slate-600">
                   {card.title}
                 </div>
                 <div
-                  className={`mt-1 text-xl font-bold tracking-tight ${
+                  className={`mt-1 text-2xl font-bold tracking-tight ${
                     card.alert ? 'text-rose-600' : 'text-slate-900'
                   }`}
                 >
                   {card.value}
                 </div>
-                <div className="mt-1 text-[11px] text-slate-500 leading-snug">
+                <div className="mt-1 text-xs text-slate-500 leading-snug">
                   {card.sub}
                 </div>
               </div>
@@ -232,26 +227,21 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Work category bar chart */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-3">
           <div className="mb-4 flex items-center justify-between gap-2">
-            <div>
-              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
-                <TrendingUp className="h-4 w-4 text-teal-600" />
-                <span>業務区分別の累計作業時間</span>
-                <TechBadge
-                  service="supabase"
-                  show={techGuideEnabled}
-                  detail="work_logs テーブルを業務区分で集計（GROUP BY）。ダッシュボード表示のたびに最新データを自動反映します。"
-                />
-              </h3>
-              <p className="text-xs text-slate-500">
-                タスク・簡易日報のタイマー計測がリアルタイムに反映されます
-              </p>
-            </div>
+            <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
+              <TrendingUp className="h-4 w-4 text-teal-600" />
+              <span>業務区分別の累計作業時間</span>
+              <TechBadge
+                service="supabase"
+                show={techGuideEnabled}
+                detail="work_logs テーブルを業務区分で自動集計。"
+              />
+            </h3>
             <button
               type="button"
               onClick={() => onNavigate('tasks')}
               className="text-xs font-semibold text-teal-600 hover:text-teal-700 cursor-pointer"
             >
-              詳細を見る →
+              詳細 →
             </button>
           </div>
           <div className="h-64 w-full">
@@ -287,14 +277,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Priority Action List */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+            <h3 className="flex items-center gap-2 text-base font-bold text-slate-900">
               <CheckCircle2 className="h-4 w-4 text-blue-600" />
-              <span>今すぐ対応したい項目</span>
+              <span>要対応項目</span>
             </h3>
             <TechBadge
               service="workspace"
               show={techGuideEnabled}
-              detail="実運用では Google Workspace / Gmail / Chat と連携し、期限超過や未承認を朝9時に自動通知できます。"
+              detail="期限超過や未承認を朝9時にメール/Chatへ自動通知。"
             />
           </div>
 

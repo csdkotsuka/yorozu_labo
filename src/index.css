@@ -8,7 +8,13 @@
   color-scheme: light;
 }
 
-html,
+html {
+  font-size: 17.5px;
+  font-family: var(--font-sans);
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
 body {
   font-family: var(--font-sans);
   background-color: #f8fafc;

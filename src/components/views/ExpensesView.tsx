@@ -153,19 +153,19 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
     <div className="space-y-6">
       <TechGuideCallout
         show={techGuideEnabled}
-        title="経費精算・領収書AI自動入力の実運用構成"
+        title="経費精算・領収書AI自動入力"
         items={[
           {
             service: 'gemini',
-            note: '領収書画像を Gemini API（Vision）へ送信し、日付・店名・金額・勘定科目をJSON形式で自動抽出。',
+            note: '領収書画像から日付・店名・金額・勘定科目を自動抽出。',
           },
           {
             service: 'supabase',
-            note: '画像原本は Supabase Storage、申請データは PostgreSQL に保存（電子帳簿保存法の要件確認も実施）。',
+            note: '画像原本と申請データをクラウド保存。',
           },
           {
             service: 'workspace',
-            note: '申請・承認・差戻し時に Google Workspace（Gmail / Chat）で経理担当者へ自動通知。',
+            note: '申請・承認時にメール／チャットで自動通知。',
           },
         ]}
       />
@@ -216,10 +216,7 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
                   <UploadCloud className="h-6 w-6 text-teal-600" />
                 </div>
                 <p className="text-sm font-semibold text-slate-800">
-                  レシート画像をドラッグ＆ドロップ
-                </p>
-                <p className="mt-1 text-xs text-slate-500">
-                  JPG / PNG / PDF 対応（デモでは擬似解析）
+                  レシート画像をドロップ
                 </p>
                 <label className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50">
                   <FileImage className="h-3.5 w-3.5" />
@@ -242,7 +239,7 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
             className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:opacity-95 disabled:opacity-60 transition-opacity cursor-pointer"
           >
             <Sparkles className="h-4 w-4" />
-            <span>サンプル領収書を読み込む（デモ）</span>
+            <span>サンプル領収書を読み込む</span>
           </button>
 
           {scanSuccessMsg && (
@@ -362,13 +359,11 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <div className="text-xs text-slate-500">
-              {receiptName ? (
+              {receiptName && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-slate-700">
                   <FileImage className="h-3.5 w-3.5 text-teal-600" />
                   添付: {receiptName}
                 </span>
-              ) : (
-                '領収書未添付（左のエリアから読み込み可能）'
               )}
             </div>
             <button

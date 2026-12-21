@@ -64,19 +64,19 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     <div className="space-y-6">
       <TechGuideCallout
         show={techGuideEnabled}
-        title="備品在庫＆ワンクリック発注の実運用構成"
+        title="備品在庫＆ワンクリック発注"
         items={[
           {
             service: 'supabase',
-            note: '棚卸し数としきい値を一元管理。現場のスマホからQRコード等でアクセスし、その場で発注リクエストを送信。',
+            note: '在庫数としきい値をクラウド一元管理。',
           },
           {
             service: 'workspace',
-            note: '発注依頼が入ると総務担当者へメール／チャット通知。承認ボタンで自動発注メール送信も可能。',
+            note: '発注依頼・承認をメール／チャット通知。',
           },
           {
             service: 'cloudflare',
-            note: '社内専用URLにモバイル対応Webアプリとして公開すれば、倉庫のスマホ・タブレットからアプリ感覚で利用可能。',
+            note: 'スマホ対応Webアプリとして社内限定公開。',
           },
         ]}
       />
@@ -139,17 +139,17 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-xs text-slate-400">
                     {item.code}
                   </span>
                   {isLow ? (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-bold text-white">
-                      <AlertTriangle className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                      <AlertTriangle className="h-3.5 w-3.5" />
                       在庫少
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 border border-emerald-200">
-                      <CheckCircle2 className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700 border border-emerald-200">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
                       適正
                     </span>
                   )}
@@ -158,23 +158,20 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 <h4 className="mt-2 text-sm font-bold text-slate-900 leading-snug">
                   {item.name}
                 </h4>
-                <div className="mt-1 text-[11px] text-slate-500">
-                  {item.category} ・ {item.location}
-                </div>
 
                 <div className="mt-3 flex items-baseline justify-between">
                   <div>
                     <span
-                      className={`text-2xl font-bold ${
+                      className={`text-3xl font-bold ${
                         isLow ? 'text-rose-600' : 'text-slate-900'
                       }`}
                     >
                       {item.currentStock}
                     </span>
-                    <span className="ml-1 text-xs text-slate-500">{item.unit}</span>
+                    <span className="ml-1 text-sm text-slate-500">{item.unit}</span>
                   </div>
-                  <div className="text-[11px] text-slate-500">
-                    しきい値: {item.threshold}
+                  <div className="text-xs text-slate-500">
+                    基準 {item.threshold}
                     {item.unit}
                   </div>
                 </div>

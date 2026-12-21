@@ -116,19 +116,19 @@ export const InvoicesView: React.FC<InvoicesViewProps> = ({
     <div className="space-y-6">
       <TechGuideCallout
         show={techGuideEnabled}
-        title="見積・請求・入金管理の実運用構成"
+        title="見積・請求・入金管理"
         items={[
           {
             service: 'supabase',
-            note: '帳票ヘッダーと明細行を親子テーブルで正規化保存。採番ロックや入金履歴の監査ログも管理可能。',
+            note: '帳票と明細データを正規化して永続保存。',
           },
           {
             service: 'pdf',
-            note: 'ブラウザ印刷（無料）でのPDF保存に加え、実運用ではPDF生成APIでインボイス制度対応の帳票を自動発行。',
+            note: 'PDF自動生成・インボイス制度対応帳票の出力。',
           },
           {
             service: 'workspace',
-            note: '発行したPDF請求書をワンクリックで取引先メールに添付下書き作成し、入金期限前のリマインドも自動化。',
+            note: '取引先へのPDF送付・入金期限リマインド自動化。',
           },
         ]}
       />
@@ -419,7 +419,7 @@ export const InvoicesView: React.FC<InvoicesViewProps> = ({
                       <div className="font-mono text-xs font-semibold text-slate-800">
                         {inv.docNumber}
                       </div>
-                      <span className="mt-0.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                      <span className="mt-0.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600">
                         {inv.docType}
                       </span>
                     </td>
@@ -495,8 +495,8 @@ export const InvoicesView: React.FC<InvoicesViewProps> = ({
           >
             {/* Modal toolbar */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3">
-              <div className="text-xs font-semibold text-slate-600">
-                帳票プレビュー（{previewInvoice.docNumber}）
+              <div className="text-xs font-bold text-slate-800 mb-1">
+                {previewInvoice.docNumber}
               </div>
               <div className="flex items-center gap-2">
                 <button
