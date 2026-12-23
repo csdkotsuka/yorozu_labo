@@ -14,6 +14,7 @@ import {
   ChevronRight,
   BookOpenText,
   FileCode2,
+  FileDown,
 } from 'lucide-react';
 import type { PageId } from '../types';
 
@@ -214,6 +215,20 @@ export const Layout: React.FC<LayoutProps> = ({
             </span>
           </span>
           <ChevronRight className="h-4 w-4 shrink-0 text-blue-500" />
+        </a>
+
+        <a
+          href={`${import.meta.env.BASE_URL}${encodeURIComponent('AI_システム自作実践セミナー_20270225-v2.pdf')}`}
+          download="AI_システム自作実践セミナー_20270225-v2.pdf"
+          className="flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-left text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-teal-300 hover:bg-teal-50/60"
+        >
+          <FileDown className="h-4.5 w-4.5 shrink-0 text-teal-600" />
+          <span className="flex-1 leading-tight">
+            <span className="block">セミナー資料（PDF）</span>
+            <span className="block text-[10px] font-medium text-slate-500">
+              ダウンロード（約6.2MB）
+            </span>
+          </span>
         </a>
 
         <div className="flex items-center justify-end px-1">
