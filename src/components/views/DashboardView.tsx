@@ -167,7 +167,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="text-xl font-bold tracking-tight">
-              おはようございます、田中 健太さん
+              おはようございます、大塚和宏さん
             </h2>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-teal-100">
               <Calendar className="h-3.5 w-3.5" />

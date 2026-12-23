@@ -149,6 +149,16 @@
       transform: translateY(-1px);
     }
 
+    .hero-nav a.nav-demo-link {
+      background: var(--teal);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .hero-nav a.nav-demo-link:hover {
+      background: var(--teal-hover);
+    }
+
     /* Main Sections */
     main {
       padding: 40px 0 64px;
@@ -793,6 +803,7 @@
       <h1>AIで「自社専用システム」を数日で自作する実践セミナー</h1>
       <p class="hero-subtitle">ハンズオン用プロンプト配布ページ（令和9年2月25日 開催 ／ 愛媛県よろず支援拠点）</p>
       <nav class="hero-nav" aria-label="ページ内メニュー">
+        <a class="nav-demo-link" href="../">← デモアプリへ移動</a>
         <a href="#setup">事前準備（3ステップ）</a>
         <a href="#common-prompt">① 共通プロンプト</a>
         <a href="#business-prompts">② 業務別プロンプト（5選）</a>
@@ -1198,6 +1209,9 @@
 
   <footer>
     <div class="container">
+      <p style="margin-bottom: 12px;">
+        <a href="../" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #FFFFFF; text-decoration: none; font-size: 0.875rem; font-weight: 700;">← よろず支援ラボ（デモアプリ）へ移動</a>
+      </p>
       <p class="footer-main">愛媛県よろず支援拠点 ｜ 講師：大塚 和宏 サポーター</p>
       <p class="footer-sub">令和9年2月25日開催「AIで『自社専用システム』を数日で自作する実践セミナー」配布ページ</p>
     </div>

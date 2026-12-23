@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Layers,
   ChevronRight,
+  BookOpenText,
 } from 'lucide-react';
 import type { PageId } from '../types';
 
@@ -185,6 +186,20 @@ export const Layout: React.FC<LayoutProps> = ({
           <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
         </button>
 
+        <a
+          href={`${import.meta.env.BASE_URL}prompt-page/`}
+          className="flex w-full items-center gap-3 rounded-lg border border-blue-200 bg-gradient-to-r from-blue-50 to-teal-50 px-3 py-2.5 text-left text-sm font-semibold text-blue-900 shadow-xs transition-all hover:border-blue-300 hover:from-blue-100 hover:to-teal-100"
+        >
+          <BookOpenText className="h-4.5 w-4.5 shrink-0 text-teal-600" />
+          <span className="flex-1 leading-tight">
+            <span className="block">プロンプト配布ページ</span>
+            <span className="block text-[10px] font-medium text-teal-700">
+              セミナー参加者向けハンズオン
+            </span>
+          </span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-blue-500" />
+        </a>
+
         <div className="flex items-center justify-end px-1">
           <button
             type="button"
@@ -281,10 +296,10 @@ export const Layout: React.FC<LayoutProps> = ({
 
             <div className="hidden md:flex items-center gap-2 pl-2 border-l border-slate-200">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-teal-500 text-xs font-bold text-white">
-                田
+                大
               </div>
               <div className="leading-tight">
-                <div className="text-xs font-semibold text-slate-800">田中 健太</div>
+                <div className="text-xs font-semibold text-slate-800">大塚和宏</div>
                 <div className="text-[10px] text-slate-500">管理者（デモ）</div>
               </div>
             </div>
