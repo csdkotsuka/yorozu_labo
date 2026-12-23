@@ -23,6 +23,7 @@ import { TasksView } from './components/views/TasksView';
 import { CrmView } from './components/views/CrmView';
 import { InventoryView } from './components/views/InventoryView';
 import { ArchitectureView } from './components/views/ArchitectureView';
+import { SpecView } from './components/views/SpecView';
 
 const STORAGE_KEY = 'yorozu_labo_portal_state_v1';
 const TECH_GUIDE_KEY = 'yorozu_labo_tech_guide_v1';
@@ -269,6 +270,7 @@ export function App() {
         />
       )}
       {currentPage === 'architecture' && <ArchitectureView />}
+      {currentPage === 'spec' && <SpecView />}
 
       {/* Subtle Toast */}
       {toast && (

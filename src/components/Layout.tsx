@@ -13,6 +13,7 @@ import {
   Layers,
   ChevronRight,
   BookOpenText,
+  FileCode2,
 } from 'lucide-react';
 import type { PageId } from '../types';
 
@@ -48,6 +49,7 @@ const PAGE_TITLES: Record<PageId, string> = {
   crm: '問い合わせ・顧客履歴',
   inventory: '備品在庫・発注依頼',
   architecture: 'システム構成図',
+  spec: '技術仕様書（保守・AI引継ぎ）',
 };
 
 export const Layout: React.FC<LayoutProps> = ({
@@ -183,6 +185,20 @@ export const Layout: React.FC<LayoutProps> = ({
         >
           <Network className="h-4 w-4 shrink-0 text-teal-600" />
           <span className="truncate flex-1">システム構成図</span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleNavClick('spec')}
+          className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-all cursor-pointer border ${
+            currentPage === 'spec'
+              ? 'border-blue-600 bg-blue-50 text-blue-900'
+              : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-blue-50/60 hover:border-blue-200'
+          }`}
+        >
+          <FileCode2 className="h-4 w-4 shrink-0 text-blue-600" />
+          <span className="truncate flex-1">技術仕様書</span>
           <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" />
         </button>
 

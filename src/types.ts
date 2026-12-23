@@ -5,7 +5,8 @@ export type PageId =
   | 'tasks'
   | 'crm'
   | 'inventory'
-  | 'architecture';
+  | 'architecture'
+  | 'spec';
 
 export type ExpenseStatus = '未承認' | '差戻し' | '承認済';
 export type ExpenseCategory =
