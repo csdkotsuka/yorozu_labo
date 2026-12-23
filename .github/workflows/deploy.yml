@@ -30,11 +30,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build demo app
+      - name: Build demo app and prompt page
         run: npm run build
-
-      - name: Copy prompt page
-        run: cp -r prompt-page dist/prompt-page
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
