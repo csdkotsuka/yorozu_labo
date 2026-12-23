@@ -554,7 +554,7 @@ export const InvoicesView: React.FC<InvoicesViewProps> = ({
                 <div className="flex flex-col items-start sm:items-end text-xs text-slate-600">
                   <div className="flex items-center gap-2 mb-1">
                     <img
-                      src="/logo.png"
+                      src={`${import.meta.env.BASE_URL}logo.png`}
                       alt="ロゴ"
                       className="h-8 w-8 rounded border border-slate-200 object-contain"
                     />

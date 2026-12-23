@@ -120,7 +120,7 @@ export const Layout: React.FC<LayoutProps> = ({
       <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-100">
         <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
           <img
-            src="/logo.png"
+            src={`${import.meta.env.BASE_URL}logo.png`}
             alt="株式会社よろず支援ラボ ロゴ"
             className="h-full w-full object-contain p-0.5"
           />
